@@ -17,7 +17,7 @@ const DANGEROUS_RUN_CONTEXT = /\$\{\{[^}]*github\.event\.(?:issue|discussion|com
 const RELEASE_COMMAND = /(?:^|\s)(?:npm\s+publish|pnpm\s+publish|yarn\s+npm\s+publish|gh\s+release|docker\s+push)(?:\s|$)/m;
 const UNSUPPORTED_PUBLICATION = /(?:^|\s)(?:npm\s+publish|pnpm\s+publish|yarn\s+npm\s+publish|docker\s+push)(?:\s|$)/m;
 const AUTO_MERGE_COMMAND = /(?:gh\s+pr\s+merge|enablePullRequestAutoMerge)/i;
-const DEPENDENCY_REVIEW_USE = 'actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294';
+const DEPENDENCY_REVIEW_USE = 'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec';
 const DEPENDENCY_FALLBACK_RUN = /\bnode\s+scripts\/dependency-diff\.mjs\s+--base\s+["']origin\/\$\{BASE_REF\}["']/;
 const DEPENDENCY_FALLBACK_IF = /steps\.dependency-review\.outcome\s*==\s*["']failure["']/;
 const RELEASE_WORKFLOW = '.github/workflows/release.yml';
