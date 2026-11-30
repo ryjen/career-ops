@@ -119,7 +119,7 @@ test('requires grouped weekly npm and GitHub Actions dependency updates', () => 
 test('allows only the pinned dependency review action with a mandatory fail-closed fallback', () => {
   const dependencyReview = safe.replace(
     '      - run: npm test',
-    `      - uses: actions/checkout@${pinned}\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n      - id: dependency-review\n        continue-on-error: true\n        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294\n      - if: steps.dependency-review.outcome == 'failure'\n        env:\n          BASE_REF: ${githubBaseRefExpression}\n        run: node scripts/dependency-diff.mjs --base \"origin/${shellBaseRef}\"`,
+    `      - uses: actions/checkout@${pinned}\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n      - id: dependency-review\n        continue-on-error: true\n        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec\n      - if: steps.dependency-review.outcome == 'failure'\n        env:\n          BASE_REF: ${githubBaseRefExpression}\n        run: node scripts/dependency-diff.mjs --base \"origin/${shellBaseRef}\"`,
   );
   assert.deepEqual(errors(dependencyReview), []);
 
@@ -128,7 +128,7 @@ test('allows only the pinned dependency review action with a mandatory fail-clos
 
   const missingFallback = safe.replace(
     '      - run: npm test',
-    '      - id: dependency-review\n        continue-on-error: true\n        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294',
+    '      - id: dependency-review\n        continue-on-error: true\n        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec',
   );
   assert.match(errors(missingFallback).join('\n'), /requires the fail-closed dependency-diff fallback/);
 
