@@ -22,6 +22,12 @@ The repository flake is the only project toolchain definition. Hosted runners bo
 
 `flake.lock` pins nixpkgs, and project commands run through `nix develop --no-update-lock-file`. CI evaluates the flake with `nix flake check --no-build --no-update-lock-file` before package verification. This prevents CI from silently changing either the Nix evaluator or project toolchain inputs while preserving the hosted-runner boundary required for untrusted public pull requests.
 
+The `quality` job verifies the locked flake. Its dependent `release-candidate`
+job installs the locked package dependencies and runs the complete `npm run verify`
+quality suite through the existing candidate builder, including archive verification.
+Both jobs must succeed; a successful `quality` job alone is not package validation.
+The workflow does not repeat the package installation or verification in `quality`.
+
 ## Dependency review
 
 Public pull requests first invoke GitHub's pinned official dependency-review action. Some new repositories do not yet have the GitHub dependency graph enabled. The workflow may tolerate failure from that one exact action only when all of these safeguards are present:
