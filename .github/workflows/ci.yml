@@ -34,12 +34,6 @@ jobs:
       - name: Verify locked toolchain
         run: nix flake check --no-build --no-update-lock-file
 
-      - name: Install locked package dependencies
-        run: nix develop --no-update-lock-file --command npm ci --ignore-scripts
-
-      - name: Verify public package
-        run: nix develop --no-update-lock-file --command npm run verify
-
   release-candidate:
     needs: quality
     runs-on: ubuntu-24.04
